@@ -82,7 +82,7 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 
 ### script.js Responsibilities
 1. **Baba scrollbar** — custom right-side scrollbar using `baba_down.webp`/`baba_up.webp`, draggable, skipped on map page
-2. **Copy email** — `copyEmail()` on contact page, shows "copied! ✓" for 2s
+2. **Copy email** — `copyEmail()` on contact and about pages, shows "copied!" for 2s
 3. **Drag mode** — enabled via `?drag`, prints coordinates on drop
 
 ### Projects Page
@@ -91,7 +91,7 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 - Text content sits below image area on solid `--tile` bg
 - Project title color: `--pink`. Hover border: `--pink`.
 - Titles for Kickback, Zeitios, SWARM Engineering, CourseKata, Savills are hyperlinked to official sites (underlined)
-- Tags and links use `Karla`
+- Tags and links use Times New Roman
 
 ### About Page
 - Side-by-side layout: photo left (`about-photo`, 200px), bio + meta right (`about-right`)
@@ -101,9 +101,9 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 - On ≤768px: layout stacks to column, photo shrinks to 140px, `about-name-img` margin resets
 
 ### Contact Page
-- Bold/spacious layout: `LET'S CONNECT.` heading, 3 large rows (Email, LinkedIn, GitHub)
-- Email row is a `<button>` that copies to clipboard, not a mailto link
-- `contact-val` font size scales: `1.6rem` → `1.3rem` → `1.1rem` → `0.85rem` across breakpoints
+- Compact list: small pixel label on the left, value on the right (Email, LinkedIn, GitHub)
+- Email is a `<button>` that copies to clipboard, not a mailto link
+- The same three contacts are repeated at the bottom of the About page
 
 ### Resume Page
 - Download button appears **below** the view resume PDF button
@@ -122,7 +122,8 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 
 ## Typography
 
-- **`Karla`** — all body text, project descriptions, contact values, tags, links.
+- **Times New Roman** (system font, no web fonts) — all body text, project descriptions, contact values, tags, links.
+- All text is lowercase through `text-transform: lowercase`, so source text keeps normal capitalization.
 - Baba-style headings/labels are pre-rendered `.webp` images from ROBOT-IS-CHILL bot.
 
 ---

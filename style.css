@@ -25,10 +25,11 @@ html {
 }
 
 body {
-  font-family: 'Karla', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  text-transform: lowercase;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -217,9 +218,9 @@ img { max-width: 100%; display: block; }
 }
 
 .filter-btn {
-  font-family: 'Karla', sans-serif;
-  font-size: 11px;
-  text-transform: uppercase;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
+  text-transform: lowercase;
   color: var(--muted);
   background: transparent;
   border: 1px solid var(--border);
@@ -274,18 +275,18 @@ img { max-width: 100%; display: block; }
 }
 
 .tile-tag {
-  font-family: 'Karla', sans-serif;
-  font-size: 10px;
-  text-transform: uppercase;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px;
+  text-transform: lowercase;
   color: var(--muted);
   border: 1px solid var(--border);
   padding: 3px 6px;
 }
 
 .tile-name {
-  font-family: 'Karla', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   color: var(--pink);
   margin-bottom: 0.5rem;
 }
@@ -297,7 +298,7 @@ img { max-width: 100%; display: block; }
 }
 
 .tile-desc {
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -311,8 +312,8 @@ img { max-width: 100%; display: block; }
   height: 16px;
   border: 1px solid var(--muted);
   border-radius: 50%;
-  font-family: 'Karla', sans-serif;
-  font-size: 10px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12px;
   color: var(--muted);
   cursor: help;
   position: relative;
@@ -336,22 +337,21 @@ img { max-width: 100%; display: block; }
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
-  font-family: 'Karla', sans-serif;
-  font-size: 11px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
   font-style: normal;
   line-height: 1.5;
   padding: 8px 12px;
   width: 260px;
   white-space: normal;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
+  display: none;
   z-index: 10;
 }
 
 .tile-info:hover::after,
 .tile-info.active::after {
-  opacity: 1;
+  display: block;
 }
 
 .tile-links {
@@ -360,8 +360,8 @@ img { max-width: 100%; display: block; }
 }
 
 .tile-links a {
-  font-family: 'Karla', sans-serif;
-  font-size: 13px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
   color: var(--blue);
   transition: color 0.2s ease;
 }
@@ -483,8 +483,8 @@ img { max-width: 100%; display: block; }
 }
 
 .about-bio {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.2rem;
+  line-height: 1.6;
   color: var(--text);
   max-width: 600px;
   margin-bottom: 2rem;
@@ -514,93 +514,50 @@ img { max-width: 100%; display: block; }
 }
 
 .meta-val {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   color: var(--text);
 }
 
 .meta-year {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 1rem;
 }
 
 /* ============================================
-   CONTACT PAGE
+   CONTACT (contact page + bottom of about page)
    ============================================ */
-.contact-hero {
-  padding: 2rem 0 3rem;
-}
-
-.contact-heading {
-  height: 52px;
-  display: block;
-  width: auto;
-}
-
 .contact-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 1rem;
 }
 
 .contact-item {
-  display: flex;
+  display: grid;
+  grid-template-columns: 110px 1fr;
   align-items: center;
-  justify-content: space-between;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--border);
-  transition: border-color 0.2s ease;
-  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.contact-label { height: 20px; }
+
+.contact-link {
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   background: none;
-  border-left: none;
-  border-right: none;
-  border-bottom: none;
-  width: 100%;
+  border: none;
   cursor: pointer;
-  text-align: left;
-}
-
-.contact-item:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.contact-item:hover {
-  border-color: var(--gold);
-}
-
-.contact-item-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.contact-label {
-  height: 22px;
-  width: auto;
-  align-self: flex-start;
-}
-
-.contact-val {
-  font-size: 1.6rem;
-  font-family: 'Karla', sans-serif;
-  font-weight: 700;
-  color: var(--text);
   transition: color 0.2s ease;
 }
 
-.contact-item:hover .contact-val {
-  color: var(--gold);
-}
+.contact-link:hover { color: var(--gold); }
 
-.contact-arrow {
-  font-size: 2rem;
-  color: var(--border);
-  transition: color 0.2s ease, transform 0.2s ease;
-  font-family: 'Karla', sans-serif;
-}
-
-.contact-item:hover .contact-arrow {
-  color: var(--gold);
-  transform: translateX(6px);
+.contact-note {
+  font-size: 1rem;
+  color: var(--muted);
 }
 
 /* ============================================
@@ -649,8 +606,8 @@ img { max-width: 100%; display: block; }
 }
 
 .why-text {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.2rem;
+  line-height: 1.6;
   color: var(--text);
   max-width: 600px;
   margin-bottom: 1.5rem;
@@ -676,7 +633,7 @@ img { max-width: 100%; display: block; }
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   color: var(--muted);
   display: flex;
   flex-direction: column;

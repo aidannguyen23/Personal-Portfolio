@@ -91,13 +91,10 @@
 function copyEmail() {
   navigator.clipboard.writeText('aidannguyen27@g.ucla.edu').then(() => {
     const val = document.getElementById('email-val');
-    const arrow = document.getElementById('email-arrow');
     if (!val) return;
     val.textContent = 'copied!';
-    arrow.textContent = '✓';
     setTimeout(() => {
       val.textContent = 'aidannguyen27@g.ucla.edu';
-      arrow.textContent = '→';
     }, 2000);
   });
 }
