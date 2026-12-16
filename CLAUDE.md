@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Multi-page personal portfolio for **Aidan Nguyen** (UCLA Statistics & Data Science, graduating Spring 2026), themed around the indie game **Baba Is You**.
+Multi-page personal portfolio for **Aidan Nguyen** (UCLA Statistics & Data Science, graduated Spring 2026), themed around the indie game **Baba Is You**.
 
 **Concept**: The homepage is a full-screen animated Baba Is You overworld map. Clickable regions navigate to separate pages. Each region has an animated Baba-style pixel text label (wobbling `.webp` from ROBOT-IS-CHILL Discord bot).
 
@@ -43,7 +43,7 @@ resume.html      — Embedded PDF viewer + download
 why.html         — "Why Baba Is You?" explainer page
 style.css        — All shared styles and design tokens
 mediaqueries.css — Responsive breakpoints (≤1024px, ≤768px, ≤480px)
-script.js        — Scroll reveal, Baba custom scrollbar, copy email, drag mode
+script.js        — Baba custom scrollbar, copy email, drag mode
 screenshot.js    — Puppeteer utility
 robot-is-chill.md — ROBOT-IS-CHILL Discord bot command reference
 ```
@@ -78,13 +78,12 @@ robot-is-chill.md — ROBOT-IS-CHILL Discord bot command reference
 Use `?drag` URL param to reposition labels (coordinates logged to console on drop).
 
 ### Subpage Pattern
-All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-width 1000px, padding-bottom 40vh (space for Baba scrollbar play). `.reveal` elements fade-in-up via IntersectionObserver. No footers.
+All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-width 1000px, padding-bottom 40vh (space for Baba scrollbar play). No load or scroll fade animations. No footers.
 
 ### script.js Responsibilities
-1. **Scroll reveal** — IntersectionObserver on `.reveal` elements
-2. **Baba scrollbar** — custom right-side scrollbar using `baba_down.webp`/`baba_up.webp`, draggable, skipped on map page
-3. **Copy email** — `copyEmail()` on contact page, shows "copied! ✓" for 2s
-4. **Drag mode** — enabled via `?drag`, prints coordinates on drop
+1. **Baba scrollbar** — custom right-side scrollbar using `baba_down.webp`/`baba_up.webp`, draggable, skipped on map page
+2. **Copy email** — `copyEmail()` on contact page, shows "copied! ✓" for 2s
+3. **Drag mode** — enabled via `?drag`, prints coordinates on drop
 
 ### Projects Page
 - 12 projects, uniform 2-col grid (no featured/spanning tiles)
@@ -92,7 +91,7 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 - Text content sits below image area on solid `--tile` bg
 - Project title color: `--pink`. Hover border: `--pink`.
 - Titles for Kickback, Zeitios, SWARM Engineering, CourseKata, Savills are hyperlinked to official sites (underlined)
-- Tags and links use `Space Mono` (not Press Start 2P)
+- Tags and links use `Karla`
 
 ### About Page
 - Side-by-side layout: photo left (`about-photo`, 200px), bio + meta right (`about-right`)
@@ -123,8 +122,7 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 
 ## Typography
 
-- **`Press Start 2P`** — largely replaced by robot-is-chill images. Still loaded via Google Fonts as fallback.
-- **`Space Mono`** — all body text, project descriptions, contact values, tags, links.
+- **`Karla`** — all body text, project descriptions, contact values, tags, links.
 - Baba-style headings/labels are pre-rendered `.webp` images from ROBOT-IS-CHILL bot.
 
 ---
@@ -165,8 +163,8 @@ Flags go **immediately after `=t`**, before tile names. See `robot-is-chill.md` 
 - **LinkedIn**: linkedin.com/in/nguyenaidan
 - **GitHub**: github.com/aidannguyen23
 - **Resume**: `./assets/Aidan_Nguyen_resume.pdf`
-- **Education**: UCLA 2023–present (Spring 2026) · Bellarmine College Prep 2019–2023
-- **Currently**: AI Engineering Intern @ Corsair
+- **Education**: UCLA 2023–2026 · Bellarmine College Prep 2019–2023
+- **Currently**: Solutions Engineer at a startup
 - **Interests**: Bouldering, volleyball, video games, board games
 
 ---
