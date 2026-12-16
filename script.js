@@ -103,6 +103,12 @@ function copyEmail() {
    PROJECT FILTERS
    ============================================== */
 document.querySelectorAll('.filter-btn').forEach(btn => {
+  // Count next to each filter, so it stays right when projects are added
+  const tiles = [...document.querySelectorAll('.project-tile')];
+  btn.querySelector('.filter-count').textContent = btn.dataset.filter === 'all'
+    ? tiles.length
+    : tiles.filter(t => t.dataset.category.split(' ').includes(btn.dataset.filter)).length;
+
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');

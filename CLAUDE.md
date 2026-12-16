@@ -36,7 +36,7 @@ No build step. Plain HTML/CSS/JS.
 
 ```
 index.html       — Overworld map homepage
-projects.html    — 12-project 2-col grid
+projects.html    — Project list with sidebar filters
 about.html       — Bio, headshot, education metadata
 contact.html     — Email (copy to clipboard), LinkedIn, GitHub
 resume.html      — Embedded PDF viewer + download
@@ -86,12 +86,11 @@ All subpages: `<main class="subpage"> > <div class="subpage-content">`. Max-widt
 3. **Drag mode** — enabled via `?drag`, prints coordinates on drop
 
 ### Projects Page
-- 12 projects, uniform 2-col grid (no featured/spanning tiles)
-- Tiles use `--img` CSS var for background image via `::before` block at top (`background-size: contain`, `background-repeat: no-repeat`, `background-origin: content-box`, `padding: 12px`)
-- Text content sits below image area on solid `--tile` bg
-- Project title color: `--pink`. Hover border: `--pink`.
-- Titles for Kickback, Zeitios, SWARM Engineering, CourseKata, Savills are hyperlinked to official sites (underlined)
-- Tags and links use Times New Roman
+- Sidebar filters on the left (sticky), compact list on the right. On ≤768px the filters become a row above the list
+- Each project is one `.project-tile` row: `.tile-thumb` picture or video, `.tile-text` (title, tags, one line), `.tile-links`
+- Pictures enlarge on hover (mouse only)
+- Filter counts are filled in by `script.js` from each tile's `data-category`
+- Project title color: `--pink`. Titles with an official site are linked (underlined)
 
 ### About Page
 - Side-by-side layout: photo left (`about-photo`, 200px), bio + meta right (`about-right`)
